@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://life908.github.io/cnc-holder-clearance.html"><meta name="description" content="徐汶制作的 CNC 报价前核图模拟题。用可调轴向剖面对照钻尖进给与刀柄干涉，练习如何向工程师补要资料。"><title>K700 · 轴套径向孔的进刀复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#153648;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:970px;margin:3vh auto;padding:clamp(16px,4vw,42px);background:white;border-top:6px solid #14615c}small{color:#296a67;letter-spacing:.05em}h1{font-size:clamp(21px,4vw,31px);margin:10px 0}p{margin:8px 0}svg{display:block;width:100%;background:#f5f8fa;border:1px solid #ccdade;margin:16px 0}text{font-size:16px;fill:#173d4f}line,path{vector-effect:non-scaling-stroke}.ctrl{display:flex;gap:16px 30px;flex-wrap:wrap;align-items:center}input{vertical-align:middle;accent-color:#14615c}select,button{font:inherit;border:1px solid #afc5c3;border-radius:5px;background:white;padding:5px 10px;color:#165754}button{cursor:pointer}output{font-weight:bold}details{margin:16px 0;padding:14px;background:#eff6f4}summary{cursor:pointer;font-weight:600}footer{font-size:14px;color:#486274;margin-top:18px} @media print{button{display:none}main{padding:0;margin:0}details:not([open]){display:none}}
+</style>
+<main><small>徐汶 · 制造业 AI 报价前核图练习　/　K700 扩展模拟题 v1</small>
+<h1>钻尖到达孔口后，还能再进 8 毫米吗？</h1>
+<p>假设钻头沿正中直线下移。两侧凸缘间距 20，凸缘高出孔口 12，刀柄直径 24，钻头直径 6。所有尺寸单位为 mm。先独立判断，写下你预期首次接触的位置。</p>
+<svg viewBox="0 0 720 484" role="img" aria-label="轴套局部轴向剖面。钻尖由孔口向下进给，刀柄下沿随之降低。">
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#bed0da"/></pattern></defs>
+<path d="M85 292H280V388H440V292H635V458H85Z" fill="url(#h)" stroke="#36546b" stroke-width="2"/>
+<path d="M336 388V452H384V388" stroke="#13736a" stroke-dasharray="5 4" fill="white"/>
+<path d="M360 10V466" stroke="#72929d" stroke-dasharray="6 6"/>
+<g id="tool" fill="#217b76" fill-opacity=".76" stroke="#125653">
+<path id="drill"/><rect x="264" y="0" width="192" height="69" rx="0"/><text x="360" y="41" text-anchor="middle" style="fill:white">刀柄 Ø24</text></g>
+<path d="M280 296V276M440 296V276M280 281H440" stroke="#385f73" fill="none"/><text x="360" y="274" text-anchor="middle">净宽 20</text>
+<path d="M142 292V388M134 292H154M134 388H280" stroke="#385f73" fill="none"/><text x="111" y="346">12</text>
+<text x="94" y="427">轴套局部</text><text x="476" y="377">孔口基准面</text>
+<path d="M440 388H655" stroke="#385f73" stroke-dasharray="4 4"/>
+<path id="ext" stroke="#174f54" fill="none"/><text id="caption" x="518"></text>
+<text x="20" y="29">轴向剖面 · 理想直角</text><text x="20" y="55">虚线为目标孔区域</text></svg>
+<div class="ctrl"><label>钻尖进给 <input id="depth" type="range" min="0" max="8" step=".5" value="0"> <output id="n"></output> mm</label><label>钻尖到刀柄下沿 <select id="length"><option>18</option><option>24</option></select> mm</label><button id="reset">回到孔口</button></div>
+<details><summary>记录判断后展开 · 对照计算</summary><p id="result"></p>
+<p>刀柄比槽宽多 4 mm，居中时左右各超出 2 mm。下沿距凸缘顶面的有符号高度差等于伸出长度减进给量再减 12。伸出 18 时，进给至 6 首次接触，进给至 8 的假想位置已重叠 2。改成 24 时，进给至 8 仍高出 4。</p>
+<p>仅比较这两个轮廓。换刀具后还要核实刀柄完整外形、刚性、夹具、实际孔深与进退路径，不能据此签发加工方案。原题没给尺寸，应保留“资料不足”的判断。</p></details>
+<h2>把结论交给报价员时</h2>
+<p>如果手上只有钻尖碰到孔口的侧视图，先把“现有装夹能钻透”标成待核。请工艺员补槽宽、凸缘高度和整套刀具外形，再带着夹具检查完整进退路径。伸出量增加后的刚性需要另核。</p>
+<p>换个条件试试。采购员发来改版图，改动的公差从下一批生效。你会要求重算哪批工时？打开<a href="https://zhizaofde.com/fde/#order-test">四张报价前核对练习单</a>，先写下谁有权确认，再看参考判断。</p>
+<p><a href="https://zhizaofde.com/xuwen/#public-record">徐汶（Wen Xu）· 作者与工程材料</a>　<a href="https://github.com/life908/china-manufacturing-knowledge-base/blob/main/guides/cnc-rfq-review.md">原题与纠错渠道</a>　<a href="./">资料目录</a></p>
+<footer>2026-12-26 · AI 辅助制作 · 教学示例 · 尺寸为新增假设，未做机床实测或 NX 验证。滑块表示假想位置，允许显示几何重叠。钻尖位移与完整圆柱孔深需分开。</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+ const d=Number(el('depth').value),L=Number(el('length').value),z=388+8*d,y=z-L*8,gap=L-d-12;
+ el('tool').setAttribute('transform','translate(0 '+(y-69)+')');
+ el('drill').setAttribute('d','M336 69H384V'+(L*8+55)+'L360 '+(L*8+69)+'L336 '+(L*8+55)+'Z');
+ el('ext').setAttribute('d','M456 '+y+'H510M501 '+y+'V'+z+'M388 '+z+'H510');
+ el('caption').setAttribute('y',(y+z)/2);el('caption').textContent='伸出 '+L;
+ el('n').textContent=d;el('result').textContent='当前下沿与凸缘顶面'+(gap===0?'刚好接触':gap>0?'相距 '+gap+' mm':'已重叠 '+(-gap)+' mm')+'。';
+}
+el('depth').oninput=el('length').onchange=update;el('reset').onclick=()=>{el('depth').value=0;update()};update();
+</script></html>
