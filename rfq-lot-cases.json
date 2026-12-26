@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "author": "徐汶",
+  "lot": 32,
+  "prior_revision": "B",
+  "cases": [
+    {
+      "id": 1,
+      "message": "“第 32 批起加严平面度要求，请按 C 版执行。”",
+      "expected": "review_new_revision",
+      "reason": "暂停沿用旧价。第 32 批在生效范围内，请工艺与质量人员复核加工和检验条件。要求变严不能直接推出涨价金额。"
+    },
+    {
+      "id": 2,
+      "message": "“第 33 批切到 C 版，第 32 批仍按 B 版，其他采购条件不变。”",
+      "expected": "keep_prior_revision",
+      "reason": "本批可继续按 B 版复核，给第 33 批加提醒。把本批误停同样属于错误。"
+    },
+    {
+      "id": 3,
+      "message": "邮件写“立即执行 C 版”，随附采购单仍指定本批使用 B 版。没有约定优先级。",
+      "expected": "clarify_conflict",
+      "reason": "保留两处原文，请买方书面确认本批有效版次。文件时间只能帮助排序，无法解决授权冲突。"
+    },
+    {
+      "id": 4,
+      "message": "“序列号 600 起改为 C 版。” 现有资料只有批号 32。",
+      "expected": "request_serial_mapping",
+      "reason": "索取第 32 批的序列号范围及对应清单。若跨过 600，需分开确认适用版次。"
+    }
+  ]
+}
